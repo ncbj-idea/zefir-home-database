@@ -1,0 +1,12 @@
+---
+variables:
+  POSTGRES_HOST: POSTGRES_HOST
+  POSTGRES_USER: POSTGRES_USER
+  POSTGRES_PASSWORD: POSTGRES_PASSWORD
+  POSTGRES_PORT: POSTGRES_PORT
+  POSTGRES_DB: POSTGRES_DB
+  TESTS_EXIST: "false"
+
+include:
+  - project: cae/ote/gitlabcitemplates
+    file: .gitlab-ci.yml

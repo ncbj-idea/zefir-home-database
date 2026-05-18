@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ote-database"
+version = "0.0.0"
+description = "Database for Zefir home application (OTE)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Narodowe Centrum Badań Jądrowych", email = "office@idea.edu.pl"},
+]
+requires-python = ">=3.11"
+
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "sqlalchemy==1.4.54",
+    "sqlalchemy-utils==0.41.2",
+    "geoalchemy2==0.16.0",
+    "pydantic-settings==2.2.1",
+    "asyncpg==0.29.0",
+    "psycopg2-binary==2.9.10",
+    "alembic==1.13.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "flake8==7.1.0",
+    "black==25.1.0",
+    "pylama>=8.4.1",
+    "pre-commit==4.1.0",
+]
+
+[tool.setuptools]
+packages = ["database", "alembic"]
+
+[tool.mypy]
+ignore_missing_imports = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = false
